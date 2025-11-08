@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      margin: 2rem;
+      max-width: 1000px;
+      background-color: #f8f9fa;
+    }
+    h1 {
+      margin-top: 0;
+      color: #333;
+    }
+    .nav-bar {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .nav-link {
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      color: #007bff;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    .nav-link:hover {
+      background-color: #f8f9fa;
+    }
+    .nav-link.active {
+      background-color: #007bff;
+      color: white;
+    }
+    .form-container {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #555;
+    }
+    input, select, button {
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #6c757d;
+    }
+    .btn-secondary:hover {
+      background: #545b62;
+    }
+    .btn-danger {
+      background: #dc3545;
+    }
+    .btn-danger:hover {
+      background: #c82333;
+    }
+    .btn-success {
+      background: #28a745;
+    }
+    .btn-success:hover {
+      background: #218838;
+    }
+    .btn-small {
+      padding: 0.4rem 0.8rem;
+      font-size: 12px;
+      width: auto;
+    }
+    .products-container {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .search-container {
+      padding: 1.5rem;
+      border-bottom: 1px solid #eee;
+    }
+    .product-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #eee;
+      transition: background-color 0.2s;
+    }
+    .product-item:hover {
+      background-color: #f8f9fa;
+    }
+    .product-item:last-child {
+      border-bottom: none;
+    }
+    .product-info {
+      flex: 1;
+      margin-right: 1rem;
+    }
+    .product-name {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.25rem;
+    }
+    .product-details {
+      font-size: 14px;
+      color: #666;
+    }
+    .product-price {
+      font-weight: 600;
+      color: #007bff;
+      margin-right: 1rem;
+      font-size: 16px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    .status-active {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status-inactive {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .message {
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra de navegación -->
+  <div class="nav-bar">
+    <div class="nav-links">
+      <a href="/ui/" class="nav-link">Dashboard</a>
+      <a href="/ui/products" class="nav-link active">Productos</a>
+      <a href="/ui/clients" class="nav-link">Clientes</a>
+      <a href="/ui/sales" class="nav-link">Ventas</a>
+      <a href="/ui/suppliers" class="nav-link">Proveedores</a>
+    </div>
+  </div>
+
+  <h1>Gestión de Productos</h1>
+
+  <!-- Formulario para crear/editar productos -->
+  <div class="form-container">
+    <h3 id="form-title">Crear Nuevo Producto</h3>
+    <form id="product-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Nombre del Producto</label>
+          <input id="name" name="name" type="text" required minlength="1" maxlength="255" placeholder="Ej: Laptop Dell" />
+        </div>
+        <div class="form-group">
+          <label for="sku">SKU</label>
+          <input id="sku" name="sku" type="text" required minlength="1" maxlength="100" placeholder="Ej: LAP-001" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price">Precio (en centavos)</label>
+          <input id="price" name="price" type="number" required min="0" placeholder="Ej: 150000 (para S/1500.00)" />
+        </div>
+        <div class="form-group">
+          <label for="stock">Stock</label>
+          <input id="stock" name="stock" type="number" required min="0" placeholder="Ej: 10" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="image_uri">URL de Imagen (opcional)</label>
+          <input id="image_uri" name="image_uri" type="url" maxlength="500" placeholder="https://ejemplo.com/imagen.jpg" />
+        </div>
+        <div class="form-group">
+          <label for="is_active">Estado</label>
+          <select id="is_active" name="is_active">
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <button type="submit" id="submit-btn">Crear Producto</button>
+        <button type="button" id="cancel-btn" class="btn-secondary" style="display: none;">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Mensajes -->
+  <div id="message"></div>
+
+  <!-- Lista de productos -->
+  <div class="products-container">
+    <div class="search-container">
+      <label for="search">Buscar productos</label>
+      <input id="search" type="text" placeholder="Buscar por nombre o SKU..." />
+    </div>
+    <div id="products-list">
+      <div class="loading">Cargando productos...</div>
+    </div>
+  </div>
+
+  <script>
+    const API = "/ui/product/";  // URL correcta con barra final
+    const $ = (s) => document.querySelector(s);
+
+    // Elementos DOM
+    const form = $("#product-form");
+    const formTitle = $("#form-title");
+    const submitBtn = $("#submit-btn");
+    const cancelBtn = $("#cancel-btn");
+    const messageEl = $("#message");
+    const productsListEl = $("#products-list");
+    const searchInput = $("#search");
+
+    // Estado
+    let editingProductId = null;
+    let products = [];
+
+    // Utilidades
+    const showMessage = (text, type = 'error') => {
+      messageEl.innerHTML = `<div class="message ${type}">${text}</div>`;
+      setTimeout(() => messageEl.innerHTML = '', 5000);
+    };
+
+    const formatPrice = (centavos) => {
+      return `S/ ${(centavos / 100).toFixed(2)}`;
+    };
+
+    const clearForm = () => {
+      form.reset();
+      editingProductId = null;
+      formTitle.textContent = "Crear Nuevo Producto";
+      submitBtn.textContent = "Crear Producto";
+      cancelBtn.style.display = "none";
+    };
+
+    // Cargar productos
+    const loadProducts = async (query = '') => {
+      try {
+        productsListEl.innerHTML = '<div class="loading">Cargando productos...</div>';
+        const url = query ? `${API}?q=${encodeURIComponent(query)}` : API;
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error(`Error ${response.status}: ${response.statusText}`);
+        }
+
+        products = await response.json();
+        renderProducts(products);
+      } catch (error) {
+        console.error('Error loading products:', error);
+        productsListEl.innerHTML = `<div class="message error">Error al cargar productos: ${error.message}</div>`;
+      }
+    };
+
+    // Renderizar productos
+    const renderProducts = (productList) => {
+      if (productList.length === 0) {
+        productsListEl.innerHTML = '<div class="empty-state">No se encontraron productos</div>';
+        return;
+      }
+
+      const html = productList.map(product => `
+        <div class="product-item">
+          <div class="product-info">
+            <div class="product-name">
+              ${product.name}
+              <span class="status-badge ${product.is_active ? 'status-active' : 'status-inactive'}">
+                ${product.is_active ? 'Activo' : 'Inactivo'}
+              </span>
+            </div>
+            <div class="product-details">
+              SKU: ${product.sku} | Stock: ${product.stock}
+            </div>
+          </div>
+          <div class="product-price">${formatPrice(product.price)}</div>
+          <div class="product-actions">
+            <button class="btn-small btn-secondary" onclick="editProduct(${product.id})">Editar</button>
+            <button class="btn-small ${product.is_active ? 'btn-secondary' : 'btn-success'}"
+                    onclick="toggleActive(${product.id}, ${!product.is_active})">
+              ${product.is_active ? 'Desactivar' : 'Activar'}
+            </button>
+            <button class="btn-small btn-danger" onclick="deleteProduct(${product.id})">Eliminar</button>
+          </div>
+        </div>
+      `).join('');
+
+      productsListEl.innerHTML = html;
+    };
+
+    // Crear/Actualizar producto
+    const saveProduct = async (productData) => {
+      try {
+        const url = editingProductId ? `${API}${editingProductId}` : API;
+        const method = editingProductId ? 'PUT' : 'POST';
+
+        const response = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(productData)
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.detail || `Error ${response.status}`);
+        }
+
+        const action = editingProductId ? 'actualizado' : 'creado';
+        showMessage(`Producto ${action} correctamente`, 'success');
+        clearForm();
+        await loadProducts();
+      } catch (error) {
+        console.error('Error saving product:', error);
+        showMessage(error.message);
+      }
+    };
+
+    // Editar producto
+    window.editProduct = async (id) => {
+      try {
+        const response = await fetch(`${API}${id}`);
+        if (!response.ok) throw new Error('Producto no encontrado');
+
+        const product = await response.json();
+
+        // Llenar formulario
+        $("#name").value = product.name;
+        $("#sku").value = product.sku;
+        $("#price").value = product.price;
+        $("#stock").value = product.stock;
+        $("#image_uri").value = product.image_uri || '';
+        $("#is_active").value = product.is_active.toString();
+
+        // Cambiar estado del formulario
+        editingProductId = id;
+        formTitle.textContent = `Editar Producto #${id}`;
+        submitBtn.textContent = "Actualizar Producto";
+        cancelBtn.style.display = "inline-block";
+
+        // Scroll al formulario
+        document.body.scrollTop = 0;
+      } catch (error) {
+        showMessage(`Error al cargar producto: ${error.message}`);
+      }
+    };
+
+    // Alternar estado activo
+    window.toggleActive = async (id, isActive) => {
+      try {
+        const response = await fetch(`${API}${id}?is_active=${isActive}`, {
+          method: 'PATCH'
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.detail || 'Error al actualizar estado');
+        }
+
+        showMessage(`Producto ${isActive ? 'activado' : 'desactivado'} correctamente`, 'success');
+        await loadProducts();
+      } catch (error) {
+        showMessage(error.message);
+      }
+    };
+
+    // Eliminar producto
+    window.deleteProduct = async (id) => {
+      if (!confirm('¿Está seguro de que desea eliminar este producto?')) return;
+
+      try {
+        const response = await fetch(`${API}${id}`, {
+          method: 'DELETE'
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.detail || 'Error al eliminar producto');
+        }
+
+        showMessage('Producto eliminado correctamente', 'success');
+        await loadProducts();
+      } catch (error) {
+        showMessage(error.message);
+      }
+    };
+
+    // Event listeners
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const productData = {
+        name: formData.get('name'),
+        sku: formData.get('sku'),
+        price: parseInt(formData.get('price')),
+        stock: parseInt(formData.get('stock')),
+        is_active: formData.get('is_active') === 'true',
+        image_uri: formData.get('image_uri') || null
+      };
+
+      await saveProduct(productData);
+    });
+
+    cancelBtn.addEventListener('click', clearForm);
+
+    // Búsqueda con debounce
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        loadProducts(e.target.value);
+      }, 500);
+    });
+
+    // Cargar productos al iniciar
+    loadProducts();
+  </script>
+</body>
+</html>

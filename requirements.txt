@@ -1,0 +1,11 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+SQLAlchemy>=2.0.30
+aiomysql>=0.2.0
+python-dotenv>=1.0.1
+greenlet>=3.0,<4
+setuptools>=65.0
+wheel>=0.40
+Jinja2>=3.1.0
